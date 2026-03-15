@@ -1,0 +1,278 @@
+<!DOCTYPE html><html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laura Nogueira ❤️</title><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Great+Vibes&display=swap" rel="stylesheet"><style>
+body{
+margin:0;
+font-family:'Poppins',sans-serif;
+background:radial-gradient(circle at top,#ff7eb3,#ff4b6e);
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+
+#intro{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(160deg,#ff4b6e,#ff7eb3);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+padding:20px;
+}
+
+#intro h1{
+font-family:'Great Vibes',cursive;
+font-size:52px;
+margin-bottom:10px;
+}
+
+#intro button{
+padding:16px 32px;
+border:none;
+border-radius:40px;
+font-size:18px;
+background:white;
+color:#ff4b6e;
+cursor:pointer;
+margin-top:20px;
+}
+
+header{
+padding:60px 20px 20px;
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:64px;
+margin:0;
+}
+
+.section{
+padding:60px 20px;
+max-width:900px;
+margin:auto;
+}
+
+.card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+padding:35px;
+border-radius:22px;
+box-shadow:0 10px 40px rgba(0,0,0,0.25);
+}
+
+.counter{
+font-size:24px;
+margin-top:15px;
+}
+
+.countdown{
+font-size:22px;
+margin-top:10px;
+}
+
+button{
+padding:12px 24px;
+border:none;
+border-radius:30px;
+font-size:16px;
+background:white;
+color:#ff4b6e;
+cursor:pointer;
+margin-top:15px;
+}
+
+.letter{
+font-size:18px;
+line-height:1.8;
+}
+
+.msgBox{
+margin-top:20px;
+font-size:20px;
+font-weight:500;
+min-height:30px;
+}
+
+.star{
+position:fixed;
+width:2px;
+height:2px;
+background:white;
+animation:twinkle 3s infinite;
+}
+
+@keyframes twinkle{
+0%{opacity:0}
+50%{opacity:1}
+100%{opacity:0}
+}
+
+.heart{
+position:fixed;
+font-size:20px;
+animation:fall 6s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh);opacity:1}
+100%{transform:translateY(110vh);opacity:0}
+}
+
+footer{
+padding:40px;
+font-size:14px;
+opacity:0.9;
+}
+</style></head><body><div id="intro">
+<h1>Laura ❤️</h1>
+<p>Eu fiz algo especial para você, porque você é muito importante para mim.</p>
+<button onclick="entrar()">Abrir Surpresa ❤️</button>
+</div><header>
+<h1>Laura Nogueira ❤️</h1>
+<h2>Minha Princesa</h2>
+</header><section class="section">
+<div class="card">
+<h2>Nosso Amor ⏳</h2>
+<p class="counter" id="contador"></p><h2 style="margin-top:25px">Contagem para te ver ❤️</h2>
+<p class="countdown" id="contagem"></p>
+</div>
+</section><section class="section">
+<div class="card">
+<h2>Carta para você 💌</h2>
+<p class="letter">
+Laura, desde o dia <b>10 de janeiro</b> minha vida ficou diferente.Mesmo com toda a distância entre nós, você conseguiu ocupar um lugar enorme no meu coração.
+
+Cada conversa nossa, cada mensagem e cada momento que passamos juntos mesmo de longe faz meu coração ficar feliz.
+
+Eu conto os dias para o momento em que você virá em <b>janeiro de 2027</b>, porque imagino o dia em que finalmente vou poder te abraçar.
+
+Você não é apenas minha namorada.
+
+Você é minha princesa, meu amor e a pessoa que faz meus dias serem melhores.
+
+Eu te amo muito Laura. ❤️
+
+</p>
+</div>
+</section><section class="section">
+<div class="card">
+<h2>Mensagens Surpresa para Você ❤️</h2>
+<p>Clique no botão e veja algo que eu quero te dizer</p>
+<button onclick="mensagem()">Mostrar mensagem ❤️</button>
+<div class="msgBox" id="msg"></div>
+</div>
+</section><section class="section">
+<div class="card">
+<h2>Nossa Música 🎵</h2>
+<p>Essa música me lembra você</p>
+<button onclick="tocar()">Tocar Música</button>
+<br><br>
+<iframe id="musica" width="320" height="180" src="https://www.youtube.com/embed/GmxkNB-QihI?enablejsapi=1" frameborder="0" allow="autoplay"></iframe>
+</div>
+</section><footer>
+Feito com amor ❤️ para Laura Nogueira
+</footer><script>
+
+function entrar(){
+document.getElementById("intro").style.display="none";
+}
+
+var inicio = new Date("2026-01-10T00:00:00");
+
+function atualizar(){
+var agora = new Date();
+var diff = agora - inicio;
+
+var dias = Math.floor(diff/(1000*60*60*24));
+var horas = Math.floor(diff/(1000*60*60)%24);
+var minutos = Math.floor(diff/(1000*60)%60);
+var segundos = Math.floor(diff/1000%60);
+
+contador.innerHTML =
+"Estamos juntos há " + dias + " dias " + horas + " horas " + minutos + " minutos " + segundos + " segundos ❤️";
+}
+
+setInterval(atualizar,1000);
+
+var encontro = new Date("2027-01-01T00:00:00");
+
+function atualizarContagem(){
+var agora = new Date();
+var diff = encontro - agora;
+
+var dias = Math.floor(diff/(1000*60*60*24));
+var horas = Math.floor(diff/(1000*60*60)%24);
+
+contagem.innerHTML = dias + " dias e " + horas + " horas para te ver ❤️";
+}
+
+setInterval(atualizarContagem,1000);
+
+function tocar(){
+var iframe = document.getElementById("musica");
+iframe.src += "&autoplay=1";
+}
+
+var mensagens=[
+"Laura, você é a melhor parte do meu dia ❤️",
+"Mesmo longe, meu coração sempre está com você 💕",
+"Eu conto os dias para te abraçar 🤍",
+"Você é minha princesa 👑",
+"Meu amor por você cresce a cada dia ❤️",
+"Você é a pessoa que eu escolhi amar 💖",
+"Eu faria qualquer coisa para ver você feliz ❤️",
+"Você mudou minha vida para melhor 💞",
+"Você é o motivo de muitos dos meus sorrisos 😊",
+"Meu lugar favorito é ao seu lado ❤️",
+"Mesmo longe, eu sinto você perto de mim 💗",
+"Você é meu sonho que virou realidade ✨",
+"Cada dia que passa eu te amo mais ❤️",
+"Meu coração sempre escolhe você 💘",
+"Você é meu amor, minha princesa e minha paz ❤️",
+"Se eu pudesse escolher mil vezes, eu escolheria você em todas ❤️",
+"Você é o presente mais bonito que a vida me deu 🎁❤️",
+"Meu futuro tem você nele 💞",
+"Você é a pessoa mais especial do mundo para mim ❤️"
+];
+
+function mensagem(){
+var msg = mensagens[Math.floor(Math.random()*mensagens.length)];
+msgBox.innerHTML = msg;
+}
+
+function criarCoracao(){
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML = "❤️";
+heart.style.left = Math.random()*100+"vw";
+heart.style.animationDuration = (Math.random()*3+3)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{heart.remove()},6000);
+}
+
+setInterval(criarCoracao,400);
+
+function criarEstrela(){
+const star=document.createElement("div");
+star.classList.add("star");
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+star.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(star);
+}
+
+for(let i=0;i<120;i++) criarEstrela();
+
+</script></body>
+</html>
